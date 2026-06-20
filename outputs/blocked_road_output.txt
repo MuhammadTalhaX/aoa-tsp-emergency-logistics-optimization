@@ -1,0 +1,44 @@
+======================================================================
+TSP EMERGENCY LOGISTICS OPTIMIZATION
+======================================================================
+Starting Distribution Hub: Karachi
+Blocked Roads: Sukkur <-> Larkana
+
+Cost Matrix
+            Karachi     Hyderabad   Nawabshah   Sukkur      Larkana     
+Karachi     0           160         275         475         455         
+Hyderabad   160         0           145         315         395         
+Nawabshah   275         145         0           190         250         
+Sukkur      475         315         190         0           INF         
+Larkana     455         395         250         INF         0           
+
+Nearest Neighbor Execution Trace
+Step | Current      | Selected     | Cost | Route So Far
+-----+--------------+--------------+------+------------------------------
+1    | Karachi      | Hyderabad    | 160  | Karachi -> Hyderabad
+2    | Hyderabad    | Nawabshah    | 145  | Karachi -> Hyderabad -> Nawabshah
+3    | Nawabshah    | Sukkur       | 190  | Karachi -> Hyderabad -> Nawabshah -> Sukkur
+4    | Sukkur       | Larkana      | INF  | Karachi -> Hyderabad -> Nawabshah -> Sukkur -> Larkana
+
+Algorithm: Nearest Neighbor
+Route: Karachi -> Hyderabad -> Nawabshah -> Sukkur -> Larkana -> Karachi
+Total Cost: INF
+
+Algorithm: Nearest Neighbor + 2-Opt
+Route: Karachi -> Sukkur -> Nawabshah -> Hyderabad -> Larkana -> Karachi
+Total Cost: 1660
+2-Opt Improvements Applied: 1
+
+Validation
+Valid Route: YES
+Calculated Cost: 1660
+
+Algorithm: Held-Karp Dynamic Programming
+Route: Karachi -> Larkana -> Nawabshah -> Sukkur -> Hyderabad -> Karachi
+Total Cost: 1370
+
+Validation
+Valid Route: YES
+Calculated Cost: 1370
+
+Visualization saved at: outputs/blocked_route.png
